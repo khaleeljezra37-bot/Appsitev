@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel RPG Quest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        * {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .pixel-title-container {
+            text-align: center;
+            padding-top: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .pixel-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 2rem;
+            color: #FFD700;
+            text-shadow: 
+                4px 4px 0px #000,
+                0 0 20px rgba(255, 215, 0, 0.8),
+                0 0 40px rgba(255, 215, 0, 0.4);
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        .pixel-subtitle {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.75rem;
+            color: #87CEEB;
+            margin-top: 1rem;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        .pixel-box {
+            background: linear-gradient(135deg, rgba(30, 30, 50, 0.95), rgba(50, 50, 70, 0.95));
+            border: 4px solid #4A4A6A;
+            box-shadow: 
+                0 0 0 2px #2A2A4A,
+                inset 0 0 20px rgba(0, 0, 0, 0.5),
+                0 8px 32px rgba(0, 0, 0, 0.8);
+            width: 360px;
+            margin: 2rem auto;
+            padding: 0;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pixel-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 0 0 2px #2A2A4A,
+                inset 0 0 20px rgba(0, 0, 0, 0.5),
+                0 12px 48px rgba(0, 0, 0, 0.9);
+        }
+
+        .pixel-box-header {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.875rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            border-bottom: 3px solid #4A4A6A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #FFF;
+            text-shadow: 2px 2px 0px #000;
+            position: relative;
+        }
+
+        .pixel-box-header.legendary {
+            background: linear-gradient(90deg, rgba(255, 100, 0, 0.3), rgba(255, 215, 0, 0.3));
+            border-bottom-color: #FFD700;
+        }
+
+        .pixel-box-header.rare {
+            background: linear-gradient(90deg, rgba(100, 100, 255, 0.3), rgba(150, 150, 255, 0.3));
+            border-bottom-color: #6666FF;
+        }
+
+        .pixel-box-header.shockify {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.3), rgba(255, 255, 0, 0.3));
+            border-bottom-color: #FFD700;
+        }
+
+        .pixel-box-header.hyperlink {
+            background: linear-gradient(90deg, rgba(139, 0, 139, 0.8), rgba(128, 0, 128, 0.8));
+            border-bottom-color: #FF00FF;
+        }
+
+        .pixel-box-header.cookie {
+            background: linear-gradient(90deg, rgba(139, 69, 19, 0.8), rgba(160, 82, 45, 0.8));
+            border-bottom-color: #FF8C00;
+        }
+
+        .quest-icon {
+            font-size: 1.5rem;
+            filter: drop-shadow(2px 2px 0px #000);
+        }
+
+        .badge {
+            position: absolute;
+            right: 1rem;
+            font-size: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            border: 2px solid;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        .legendary-badge {
+            background: rgba(255, 100, 0, 0.9);
+            border-color: #FFD700;
+            color: #FFF;
+        }
+
+        .rare-badge {
+            background: rgba(100, 100, 255, 0.9);
+            border-color: #AAAAFF;
+            color: #FFF;
+        }
+
+        .pixel-box-content {
+            padding: 1.5rem;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.625rem;
+            line-height: 1.8;
+        }
+
+        .stat-line {
+            color: #E0E0E0;
+            margin: 0.75rem 0;
+            text-shadow: 1px 1px 0px #000;
+        }
+
+        .pixel-button {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            background: linear-gradient(180deg, #4A4A6A, #2A2A4A);
+            border-top: 3px solid #6A6A8A;
+            color: #FFF;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        .pixel-button:hover {
+            background: linear-gradient(180deg, #5A5A7A, #3A3A5A);
+            transform: scale(1.02);
+        }
+
+        .legendary-button {
+            background: linear-gradient(180deg, #FF6600, #CC5500);
+            border-top-color: #FFD700;
+        }
+
+        .legendary-button:hover {
+            background: linear-gradient(180deg, #FF7700, #DD6600);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .rare-button {
+            background: linear-gradient(180deg, #6666FF, #4444CC);
+            border-top-color: #AAAAFF;
+        }
+
+        .rare-button:hover {
+            background: linear-gradient(180deg, #7777FF, #5555DD);
+            box-shadow: 0 0 20px rgba(100, 100, 255, 0.6);
+        }
+
+        .guild-box .pixel-button {
+            background: linear-gradient(180deg, #7289DA, #5B6EAE);
+            border-top-color: #99AAB5;
+        }
+
+        .guild-box .pixel-button:hover {
+            background: linear-gradient(180deg, #8299EA, #6B7EBE);
+            box-shadow: 0 0 20px rgba(114, 137, 218, 0.6);
+        }
+
+        .shockify-button {
+            background: linear-gradient(180deg, #FFD700, #FFA500);
+            border-top-color: #FFFF00;
+        }
+
+        .shockify-button:hover {
+            background: linear-gradient(180deg, #FFE700, #FFB500);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .hyperlink-button {
+            background: linear-gradient(180deg, #FF00FF, #DD00DD);
+            border-top-color: #FF55FF;
+        }
+
+        .hyperlink-button:hover {
+            background: linear-gradient(180deg, #FF22FF, #EE00EE);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+        }
+
+        .cookie-button {
+            background: linear-gradient(180deg, #CD853F, #8B4513);
+            border-top-color: #DEB887;
+        }
+
+        .cookie-button:hover {
+            background: linear-gradient(180deg, #DAA520, #A0522D);
+            box-shadow: 0 0 20px rgba(205, 133, 63, 0.8);
+        }
+
+        .tools-section {
+            text-align: center;
+            margin: 3rem auto;
+            padding: 0;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tools-banner {
+            background: linear-gradient(135deg, rgba(0, 200, 255, 0.3), rgba(0, 150, 255, 0.3));
+            border: 4px solid #00CCFF;
+            box-shadow: 
+                0 0 0 2px #0088AA,
+                inset 0 0 20px rgba(0, 0, 0, 0.5),
+                0 8px 32px rgba(0, 204, 255, 0.4);
+            width: 360px;
+            padding: 2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .tools-icon {
+            font-size: 3rem;
+            filter: drop-shadow(3px 3px 0px #000);
+        }
+
+        .tools-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 2rem;
+            color: #FFFFFF;
+            text-shadow: 
+                4px 4px 0px #000,
+                0 0 20px rgba(0, 255, 255, 0.8);
+            letter-spacing: 0.2em;
+            margin: 0;
+        }
+
+        .pixel-footer {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.625rem;
+            text-align: center;
+            color: #888;
+            padding: 3rem 1rem;
+            text-shadow: 1px 1px 0px #000;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 
+                    4px 4px 0px #000,
+                    0 0 20px rgba(255, 215, 0, 0.8),
+                    0 0 40px rgba(255, 215, 0, 0.4);
+            }
+            50% {
+                text-shadow: 
+                    4px 4px 0px #000,
+                    0 0 30px rgba(255, 215, 0, 1),
+                    0 0 60px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        @keyframes badgePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .pixel-title {
+                font-size: 1.25rem;
+            }
+            .pixel-subtitle {
+                font-size: 0.5rem;
+            }
+            .pixel-box {
+                width: 90%;
+            }
+            .tools-banner {
+                width: 90%;
+            }
+            .tools-icon {
+                font-size: 2rem;
+            }
+            .tools-title {
+                font-size: 1.25rem;
+            }
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-black relative overflow-hidden">
+    <canvas id="canvas"></canvas>
+    
+    <div class="relative z-10">
+        <div class="pixel-title-container">
+            <h1 class="pixel-title">◆ QUEST SELECTION ◆</h1>
+            <p class="pixel-subtitle">Choose Your Path, Beamer</p>
+        </div>
+
+        <!-- Guild Hall -->
+        <div onclick="window.open('https://discord.gg/Q4ym8rBKPN', '_blank')" class="pixel-box guild-box">
+            <div class="pixel-box-header">
+                <span class="quest-icon">🏰</span>
+                <span>GUILD HALL</span>
+            </div>
+            <div class="pixel-box-content">
+                <div class="stat-line">→ Active Community 24/7</div>
+                <div class="stat-line">→ Support & Help Channels</div>
+                <div class="stat-line">→ Announcements & Updates</div>
+            </div>
+            <div class="pixel-button">
+                <span>▶ DISCORD SERVER</span>
+            </div>
+        </div>
+
+        <!-- Injuries -->
+        <div onclick="window.open('https://www.logged.tg/auth/discords', '_blank')" class="pixel-box main-quest-box">
+            <div class="pixel-box-header legendary">
+                <span class="quest-icon">⚔️</span>
+                <span>INJURIES</span>
+                <span class="badge legendary-badge">BEST</span>
+            </div>
+            <div class="pixel-box-content">
+                <div class="stat-line">→ Auto Secure</div>
+                <div class="stat-line">→ Fast Login</div>
+                <div class="stat-line">→ Auto Auth</div>
+                <div class="stat-line">→ Age &lt;13</div>
+            </div>
+            <div class="pixel-button legendary-button">
+                <span>▶ ACCESS INJURIES</span>
+            </div>
+        </div>
+
+        <!-- Immortal -->
+        <div onclick="window.open('https://immortal.rs/?code=MDgzNDI0NjEyMjcyMjM5NTI4N18wNjA0MjI1MTQ4MjMxMzY0MTE2Xzg4MzIwNTUxOTk0NDExMTQzODI=', '_blank')" class="pixel-box backup-quest-box">
+            <div class="pixel-box-header rare">
+                <span class="quest-icon">🛡️</span>
+                <span>IMMORTAL</span>
+                <span class="badge rare-badge">READY</span>
+            </div>
+            <div class="pixel-box-content">
+                <div class="stat-line">→ Best Generator for Backup</div>
+                <div class="stat-line">→ Auto Secure</div>
+                <div class="stat-line">→ Auto Recovery Codes</div>
+                <div class="stat-line">→ Auto &gt; 13</div>
+                <div class="stat-line">→ Auto Authenticator</div>
+            </div>
+            <div class="pixel-button rare-button">
+                <span>▶ ACCESS IMMORTAL</span>
+            </div>
+        </div>
+
+        <!-- Shockify -->
+        <div onclick="window.open('https://shockify.st/?code=MjE2MzM3OTExNzQ2MjI5NzI0M184ODMyMDU1MTk5NDQxMTE0Mzgy', '_blank')" class="pixel-box shockify-box">
+            <div class="pixel-box-header shockify">
+                <span class="quest-icon">⚡</span>
+                <span>SHOCKIFY</span>
+            </div>
+            <div class="pixel-box-content">
+                <div class="stat-line">→ Same Features with Immortal</div>
+                <div class="stat-line">→ Auto Secure</div>
+                <div class="stat-line">→ Not Recommended</div>
+                <div class="stat-line">→ Always Ready</div>
+            </div>
+            <div class="pixel-button shockify-button">
+                <span>▶ ACCESS SHOCKIFY</span>
+            </div>
+        </div>
+
+        <!-- Tools Banner -->
+        <div class="tools-section">
+            <div class="tools-banner">
+                <span class="tools-icon">🔧</span>
+                <h3 class="tools-title">TOOLS</h3>
+            </div>
+        </div>
+
+        <!-- Hyperlink -->
+        <div onclick="window.open('https://insanityhyperlink.netlify.app/', '_blank')" class="pixel-box hyperlink-box">
+            <div class="pixel-box-header hyperlink">
+                <span class="quest-icon">🔨</span>
+                <span>HYPERLINK</span>
+            </div>
+            <div class="pixel-box-content">
+                <div class="stat-line">→ Hide Link</div>
+                <div class="stat-line">→ Useful When Your Beaming</div>
+                <div class="stat-line">→ Ultra Stealth</div>
+            </div>
+            <div class="pixel-button hyperlink-button">
+                <span>▶ ACCESS HYPERLINK</span>
+            </div>
+        </div>
+
+        <!-- Cookie Bypasser -->
+        <div onclick="window.open('https://roblox-age-bypasser.vercel.app/', '_blank')" class="pixel-box cookie-box">
+            <div class="pixel-box-header cookie">
+                <span class="quest-icon">🍪</span>
+                <span>COOKIE BYPASSER</span>
+            </div>
+            <div class="pixel-box-content">
+                <div class="stat-line">→ Bypass 2FA</div>
+                <div class="stat-line">→ Email Remover</div>
+                <div class="stat-line">→ Works Perfectly</div>
+            </div>
+            <div class="pixel-button cookie-button">
+                <span>▶ ACCESS COOKIE BYPASSER</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="pixel-footer">
+            <p>© 2024 Quest Masters • All Rights Reserved</p>
+            <p class="mt-2">May your journey be legendary! ⚔️</p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const clouds = [];
+        const raindrops = [];
+        const birds = [];
+        const cloudCount = 12;
+        const raindropCount = 300;
+        const birdCount = 3;
+        let lightningFlash = 0;
+        let nextLightning = Math.random() * 3000 + 2000;
+
+        class Cloud {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height * 0.3;
+                this.radius = Math.random() * 100 + 60;
+                this.speedX = Math.random() * 0.3 + 0.1;
+                this.opacity = Math.random() * 0.4 + 0.3;
+            }
+
+            update() {
+                this.x += this.speedX;
+                if (this.x - this.radius > canvas.width) {
+                    this.x = -this.radius;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                
+                for (let i = 0; i < 5; i++) {
+                    const offsetX = (i - 2) * (this.radius * 0.4);
+                    const offsetY = Math.sin(i) * (this.radius * 0.2);
+                    const size = this.radius * (0.7 + Math.random() * 0.3);
+                    
+                    const gradient = ctx.createRadialGradient(
+                        this.x + offsetX, this.y + offsetY, 0,
+                        this.x + offsetX, this.y + offsetY, size
+                    );
+                    gradient.addColorStop(0, 'rgba(60, 60, 70, 0.9)');
+                    gradient.addColorStop(0.5, 'rgba(40, 40, 50, 0.6)');
+                    gradient.addColorStop(1, 'rgba(30, 30, 40, 0)');
+                    
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(this.x + offsetX, this.y + offsetY, size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                ctx.restore();
+            }
+        }
+
+        class Raindrop {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.length = Math.random() * 25 + 15;
+                this.speed = Math.random() * 6 + 12;
+                this.opacity = Math.random() * 0.4 + 0.3;
+            }
+
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height) {
+                    this.y = -this.length;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x - 2, this.y + this.length);
+                ctx.strokeStyle = `rgba(174, 194, 224, ${this.opacity})`;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.closePath();
+            }
+        }
+
+        class Bird {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height * 0.4 + 50;
+                this.speedX = Math.random() * 1.5 + 1.2;
+                this.speedY = 0;
+                this.wingCycle = Math.random() * Math.PI * 2;
+                this.size = Math.random() * 20 + 15;
+                this.waveOffset = Math.random() * 100;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.wingCycle += 0.2;
+                this.speedY = Math.sin((this.x + this.waveOffset) * 0.01) * 0.5;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width + 100) {
+                    this.x = -100;
+                    this.y = Math.random() * canvas.height * 0.4 + 50;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                
+                const wingFlap = Math.sin(this.wingCycle);
+                const wingUp = wingFlap * this.size * 0.4;
+                
+                if (wingFlap > 0) {
+                    ctx.fillStyle = 'rgba(30, 30, 35, 0.85)';
+                    ctx.beginPath();
+                    ctx.moveTo(-this.size * 0.2, 0);
+                    ctx.quadraticCurveTo(
+                        -this.size * 0.6,
+                        -this.size * 0.5 - wingUp,
+                        -this.size * 0.9,
+                        -this.size * 0.3 - wingUp
+                    );
+                    ctx.lineTo(-this.size * 0.7, wingUp * 0.3);
+                    ctx.quadraticCurveTo(-this.siz
