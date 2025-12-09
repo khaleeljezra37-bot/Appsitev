@@ -19,6 +19,12 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+        
+        html {
+            overflow-y: scroll;
         }
 
         .pixel-title-container {
@@ -59,6 +65,20 @@
             position: relative;
             transition: all 0.3s ease;
             cursor: pointer;
+        }
+
+        .quest-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .quest-container .pixel-box {
+            margin: 0;
         }
 
         .pixel-box:hover {
@@ -329,6 +349,7 @@
             width: 100%;
             height: 100%;
             z-index: 0;
+            pointer-events: none;
         }
     </style>
 </head>
@@ -341,8 +362,9 @@
             <p class="pixel-subtitle">Choose Your Path, Beamer</p>
         </div>
 
-        <!-- Guild Hall -->
-        <div onclick="window.open('https://discord.gg/Q4ym8rBKPN', '_blank')" class="pixel-box guild-box">
+        <div class="quest-container">
+            <!-- Guild Hall -->
+            <div onclick="window.open('https://discord.gg/Q4ym8rBKPN', '_blank')" class="pixel-box guild-box">
             <div class="pixel-box-header">
                 <span class="quest-icon">🏰</span>
                 <span>GUILD HALL</span>
@@ -410,6 +432,7 @@
                 <span>▶ ACCESS SHOCKIFY</span>
             </div>
         </div>
+        </div>
 
         <!-- Tools Banner -->
         <div class="tools-section">
@@ -419,8 +442,9 @@
             </div>
         </div>
 
-        <!-- Hyperlink -->
-        <div onclick="window.open('https://insanityhyperlink.netlify.app/', '_blank')" class="pixel-box hyperlink-box">
+        <div class="quest-container">
+            <!-- Hyperlink -->
+            <div onclick="window.open('https://insanityhyperlink.netlify.app/', '_blank')" class="pixel-box hyperlink-box">
             <div class="pixel-box-header hyperlink">
                 <span class="quest-icon">🔨</span>
                 <span>HYPERLINK</span>
@@ -449,6 +473,7 @@
             <div class="pixel-button cookie-button">
                 <span>▶ ACCESS COOKIE BYPASSER</span>
             </div>
+        </div>
         </div>
 
         <!-- Footer -->
@@ -573,17 +598,4 @@
                 ctx.translate(this.x, this.y);
                 
                 const wingFlap = Math.sin(this.wingCycle);
-                const wingUp = wingFlap * this.size * 0.4;
-                
-                if (wingFlap > 0) {
-                    ctx.fillStyle = 'rgba(30, 30, 35, 0.85)';
-                    ctx.beginPath();
-                    ctx.moveTo(-this.size * 0.2, 0);
-                    ctx.quadraticCurveTo(
-                        -this.size * 0.6,
-                        -this.size * 0.5 - wingUp,
-                        -this.size * 0.9,
-                        -this.size * 0.3 - wingUp
-                    );
-                    ctx.lineTo(-this.size * 0.7, wingUp * 0.3);
-                    ctx.quadraticCurveTo(-this.siz
+                const wingUp = 
